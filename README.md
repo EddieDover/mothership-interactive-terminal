@@ -30,6 +30,7 @@ This module requires one of the following Mothership Systems for FoundryVTT:
 2. Create one or more Journal **Folders** inside of the above folder named using the format `username`:`password`.
 3. Create a **Journal** inside the above folder titled `CONTENTS`
 4. Create as many pages in the `CONTENTS` Journal as you wish of the following types:
+
    - To create _Browsable Files_ make a **Text** or **Image** journal entry. The name of the page will be the name of the file in the filesystem browser. You may use standard text or fancy markdown using the Foundry Editor. It will render properly for the players.
 
    - To create _CAM Footage_ make an **Image** journal entry with the title `CAM: <CameraName`, like `CAM: Bridge`.
@@ -44,7 +45,7 @@ This module requires one of the following Mothership Systems for FoundryVTT:
 
 ## Hacking Minigames
 
-When a player attempts to bypass a login for a hackable account, they will be presented with one of the following minigames. The GM can enable or disable specific minigames in the module settings to fit the tone of their campaign.
+When a player attempts to bypass a login for a hackable account, they will be presented with one of the following minigames. The GM can enable or disable specific minigames via the HACKABLE journal entry. (See Configuration & Usage)
 
 1.  **Word Guess**: Keyword: "word-guess". A "Fallout-style" terminal game where you must guess the correct password from a list of words based on likeness.
 2.  **Signal Injection**: Keyword: "signal-injection". A timing game where you must inject a signal into a moving target zone.
