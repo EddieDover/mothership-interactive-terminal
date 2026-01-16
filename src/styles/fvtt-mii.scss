@@ -338,8 +338,14 @@
     }
 
     p {
-      margin-bottom: 1em;
+      margin-bottom: 0;
       line-height: 1.4;
+      min-height: 1.4em;
+
+      &:empty::before {
+        content: "\00a0";
+        display: inline-block;
+      }
     }
 
     a {
