@@ -338,8 +338,14 @@
     }
 
     p {
-      margin-bottom: 1em;
+      margin-bottom: 0;
       line-height: 1.4;
+      min-height: 1.4em;
+
+      &:empty::before {
+        content: "\00a0";
+        display: inline-block;
+      }
     }
 
     a {
@@ -536,6 +542,20 @@
   .cli-line {
     margin-bottom: 2px;
     word-wrap: break-word;
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: "Courier New", Courier, monospace;
+      color: #0f0;
+      border-bottom: 1px solid #0f0;
+      margin-top: 1em;
+      margin-bottom: 0.5em;
+      font-weight: bold;
+    }
   }
 
   .cli-input-line {

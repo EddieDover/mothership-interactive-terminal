@@ -94,6 +94,7 @@ export class ComputerInterface extends HandlebarsApplicationMixin(
       usernameInput: "",
       focusedElement: null,
       crackedPassword: null,
+      cliScrollTop: 0,
     };
 
     this.files = {};
@@ -472,7 +473,7 @@ export class ComputerInterface extends HandlebarsApplicationMixin(
       });
 
       // Username Input Listener
-      const usernameInput = html.querySelector("#username");
+      const usernameInput = html.querySelector("#usernm");
       if (usernameInput) {
         // Restore focus if needed
         if (this.computerState.focusedElement === "username") {
@@ -488,7 +489,7 @@ export class ComputerInterface extends HandlebarsApplicationMixin(
       }
 
       // Allow pressing Enter to login
-      const loginInputs = html.querySelectorAll("#username, #password");
+      const loginInputs = html.querySelectorAll("#usernm, #password");
       loginInputs.forEach((input) => {
         input.addEventListener("keydown", (event) => {
           AudioController.play("KEYPRESS");
@@ -523,16 +524,35 @@ export class ComputerInterface extends HandlebarsApplicationMixin(
             this._handleCLICommand(event.target.value);
           }
         });
-        // Auto-focus and scroll to bottom
+        // Auto-focus for controller
         setTimeout(() => {
           cliInput.focus();
-          const cliOutput = html.querySelector("#cli-output");
-          if (cliOutput) {
-            cliOutput.scrollTop = cliOutput.scrollHeight;
-          }
         }, 10);
       }
+    }
 
+    // Sync CLI scroll position
+    const cliOutput = html.querySelector("#cli-output");
+    if (cliOutput) {
+      if (this.isController) {
+        // Controller: listen to scroll events and broadcast
+        cliOutput.addEventListener("scroll", () => {
+          this.computerState.cliScrollTop = cliOutput.scrollTop;
+          this._broadcastState();
+        });
+        // Restore controller's scroll position
+        setTimeout(() => {
+          cliOutput.scrollTop = this.computerState.cliScrollTop;
+        }, 10);
+      } else {
+        // Watchers: sync to controller's scroll position
+        setTimeout(() => {
+          cliOutput.scrollTop = this.computerState.cliScrollTop;
+        }, 10);
+      }
+    }
+
+    if (this.canInteract) {
       // Camera controls
       html
         .querySelector("#prev-cam")
@@ -607,7 +627,7 @@ export class ComputerInterface extends HandlebarsApplicationMixin(
 
   async _onLogin(event) {
     event.preventDefault();
-    const username = this.element.querySelector("#username").value;
+    const username = this.element.querySelector("#usernm").value;
     const password = this.element.querySelector("#password").value;
 
     const rootFolderName = game.settings.get(
@@ -873,6 +893,16 @@ export class ComputerInterface extends HandlebarsApplicationMixin(
 
     this._broadcastState();
     this.render();
+
+    // Auto-scroll after command for controller and update state
+    setTimeout(() => {
+      const cliOutput = this.element?.querySelector("#cli-output");
+      if (cliOutput) {
+        cliOutput.scrollTop = cliOutput.scrollHeight;
+        this.computerState.cliScrollTop = cliOutput.scrollTop;
+        this._broadcastState();
+      }
+    }, 10);
   }
 
   _getEnabledTypes(allTypes) {
